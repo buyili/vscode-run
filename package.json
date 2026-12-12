@@ -29,6 +29,13 @@
           "name": "任务",
           "contextualTitle": "vscode-run"
         }
+      ],
+      "explorer": [
+        {
+          "id": "vscode-run.taskListExplorer",
+          "name": "任务",
+          "contextualTitle": "vscode-run"
+        }
       ]
     },
     "commands": [
@@ -61,24 +68,24 @@
       "view/title": [
         {
           "command": "vscode-run.refreshTasks",
-          "when": "view == vscode-run.taskList",
+          "when": "view == vscode-run.taskList || view == vscode-run.taskListExplorer",
           "group": "navigation"
         }
       ],
       "view/item/context": [
         {
           "command": "vscode-run.runTask",
-          "when": "view == vscode-run.taskList && viewItem =~ /^task/",
+          "when": "(view == vscode-run.taskList || view == vscode-run.taskListExplorer) && viewItem =~ /^task/",
           "group": "inline@1"
         },
         {
           "command": "vscode-run.stopTask",
-          "when": "view == vscode-run.taskList && viewItem == task.running",
+          "when": "(view == vscode-run.taskList || view == vscode-run.taskListExplorer) && viewItem == task.running",
           "group": "inline@2"
         },
         {
           "command": "vscode-run.revealTask",
-          "when": "view == vscode-run.taskList && viewItem =~ /^task/",
+          "when": "(view == vscode-run.taskList || view == vscode-run.taskListExplorer) && viewItem =~ /^task/",
           "group": "1_edit@1"
         }
       ]

@@ -35,10 +35,14 @@ function resolveTask(arg: unknown): vscode.Task | undefined {
 export function activate(context: vscode.ExtensionContext): void {
 	const service = new TaskService();
 	const provider = new TaskTreeProvider(service);
-	const view = vscode.window.createTreeView('vscode-run.taskList', {
-		treeDataProvider: provider,
-		showCollapseAll: true,
-	});
+	// 同一个 provider 同时喂两个入口：活动栏独立视图 + 资源管理器里的「任务」区块。
+	// 两个 TreeView 共享数据与状态，刷新/运行/停止在两边同步生效。
+	const views = ['vscode-run.taskList', 'vscode-run.taskListExplorer'].map((id) =>
+		vscode.window.createTreeView(id, {
+			treeDataProvider: provider,
+			showCollapseAll: true,
+		})
+	);
 
 	let timer: NodeJS.Timeout | undefined;
 	const scheduleReload = (): void => {
@@ -52,7 +56,7 @@ export function activate(context: vscode.ExtensionContext): void {
 	context.subscriptions.push(
 		service,
 		provider,
-		view,
+		...views,
 
 		vscode.commands.registerCommand('vscode-run.refreshTasks', () => service.reload()),
 
