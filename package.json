@@ -3,6 +3,7 @@
   "displayName": "vscode-run",
   "description": "读取工作区 .vscode/tasks.json，在侧边栏以按钮形式列出任务并一键执行",
   "publisher": "libuy",
+  "icon": "media/icon.png",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.146.0"
