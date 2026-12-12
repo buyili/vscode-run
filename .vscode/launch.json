@@ -16,6 +16,24 @@
 				"${workspaceFolder}/dist/**/*.js"
 			],
 			"preLaunchTask": "${defaultBuildTask}"
+		},
+		{
+			// 隔离调试：独立 user-data-dir + 独立扩展目录，不加载机器上其余扩展，
+			// 避免扩展宿主被大量第三方扩展拖崩（详见 README「调试宿主闪退」）
+			"name": "Run Extension (隔离环境)",
+			"type": "extensionHost",
+			"request": "launch",
+			"args": [
+				"--extensionDevelopmentPath=${workspaceFolder}",
+				"--user-data-dir=${workspaceFolder}/.vscode-dev/user-data",
+				"--extensions-dir=${workspaceFolder}/.vscode-dev/extensions",
+				"--disable-workspace-trust",
+				"${workspaceFolder}"
+			],
+			"outFiles": [
+				"${workspaceFolder}/dist/**/*.js"
+			],
+			"preLaunchTask": "${defaultBuildTask}"
 		}
 	]
 }
